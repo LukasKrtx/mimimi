@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MIMIMI – Formular für akute Beschwerden</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      color: #24292f;
+      background: #f6f8fa;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 2rem 1rem;
+    }
+
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: clamp(1.25rem, 5vw, 3rem);
+      background: #fff;
+      border: 1px solid #d0d7de;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px #1f23280d;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 7vw, 3.25rem);
+      letter-spacing: -0.04em;
+    }
+
+    .intro {
+      margin: 0.5rem 0 2rem;
+      color: #57606a;
+    }
+
+    fieldset {
+      margin: 1.5rem 0;
+      padding: 1.25rem;
+      border: 1px solid #d8dee4;
+      border-radius: 8px;
+    }
+
+    legend {
+      padding: 0 0.4rem;
+      font-weight: 700;
+    }
+
+    .fields {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 1rem;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+    }
+
+    input[type="text"],
+    input[type="date"],
+    input[type="time"],
+    textarea {
+      width: 100%;
+      margin-top: 0.4rem;
+      padding: 0.65rem 0.75rem;
+      border: 1px solid #8c959f;
+      border-radius: 6px;
+      font: inherit;
+    }
+
+    .options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.75rem 1rem;
+    }
+
+    .options label {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.55rem;
+      font-weight: 400;
+    }
+
+    input[type="checkbox"],
+    input[type="radio"] {
+      width: 1.1rem;
+      height: 1.1rem;
+      margin: 0.1rem 0 0;
+      accent-color: #8250df;
+      flex: 0 0 auto;
+    }
+
+    .hint {
+      margin: 0.75rem 0 0;
+      color: #57606a;
+      font-size: 0.9rem;
+    }
+
+    button {
+      padding: 0.75rem 1rem;
+      border: 0;
+      border-radius: 6px;
+      background: #8250df;
+      color: #fff;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #6639ba;
+    }
+
+    .footer {
+      margin: 1.5rem 0 0;
+      color: #57606a;
+      font-size: 0.9rem;
+    }
+
+    @media print {
+      :root {
+        background: #fff;
+      }
+
+      body {
+        padding: 0;
+      }
+
+      main {
+        max-width: none;
+        padding: 0;
+        border: 0;
+        box-shadow: none;
+      }
+
+      fieldset {
+        break-inside: avoid;
+      }
+
+      button {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>MIMIMI – Formular</h1>
+    <p class="intro">Für Anliegen von höchster gefühlter Dringlichkeit und geringster tatsächlicher Auswirkung.</p>
+
+    <form>
+      <fieldset>
+        <legend>Die betroffene Person</legend>
+        <div class="fields">
+          <label for="name">Name des MIMImierenden
+            <input id="name" name="name" type="text" autocomplete="name">
+          </label>
+          <label for="datum">Datum des Ereignisses
+            <input id="datum" name="datum" type="date">
+          </label>
+          <label for="zeit">Uhrzeit
+            <input id="zeit" name="zeit" type="time">
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Worauf basiert dein MIMIMI?</legend>
+        <div class="options">
+          <label><input type="checkbox" name="grund" value="technik"> Die Technik hat eigene Pläne.</label>
+          <label><input type="checkbox" name="grund" value="laune"> Schlechte Laune (mit Belegen).</label>
+          <label><input type="checkbox" name="grund" value="mitmenschen"> Meine Mitmenschen existieren hörbar.</label>
+          <label><input type="checkbox" name="grund" value="politik"> Politik. Welche genau? Ja.</label>
+          <label><input type="checkbox" name="grund" value="montag"> Es ist Montag. Oder fühlt sich so an.</label>
+          <label><input type="checkbox" name="grund" value="sonstiges"> Sonstiges: Ich fühle da was.</label>
+        </div>
+        <label for="details" style="margin-top: 1rem;">Weitere Details, die die Lage vermutlich nicht verbessern
+          <textarea id="details" name="details" rows="3"></textarea>
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Ist schon eine Träne geflossen?</legend>
+        <div class="options">
+          <label><input type="radio" name="traenen" value="ja"> Ja.</label>
+          <label><input type="radio" name="traenen" value="nein"> Nein, ich blinzle nur dramatisch.</label>
+          <label><input type="radio" name="traenen" value="noch"> Ich weine noch. Danke der Nachfrage.</label>
+          <label><input type="radio" name="traenen" value="vielleicht"> Vielleicht. Das Protokoll ist lückenhaft.</label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Wurde versucht, das MIMIMI zu tolerieren?</legend>
+        <div class="options">
+          <label><input type="radio" name="toleranz" value="ja"> Ja, kurz.</label>
+          <label><input type="radio" name="toleranz" value="nein"> Nein. Wir wollten direkt eskalieren.</label>
+          <label><input type="radio" name="toleranz" value="spaeter"> Ich wollte, aber dann kam noch ein Update.</label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Bist du bereit, das MIMIMI zu vergeben?</legend>
+        <div class="options">
+          <label><input type="radio" name="vergeben" value="ja"> Ja, ich bin heute großzügig.</label>
+          <label><input type="radio" name="vergeben" value="nein"> Nein. Ich sammle noch Beweise.</label>
+          <label><input type="radio" name="vergeben" value="spaeter"> Vielleicht nach einem Snack.</label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Wäre professionelle Unterstützung denkbar?</legend>
+        <div class="options">
+          <label><input type="radio" name="hilfe" value="ja"> Ja, klingt vernünftig.</label>
+          <label><input type="radio" name="hilfe" value="nein"> Nein, ich habe doch dieses Formular.</label>
+          <label><input type="radio" name="hilfe" value="warum"> Warum? Was wissen Sie, das ich nicht weiß?</label>
+        </div>
+        <p class="hint">Bei ernsten Belastungen ist echte Unterstützung hilfreicher als ein Witzformular.</p>
+      </fieldset>
+
+      <button type="button" onclick="window.print()">Formular drucken</button>
+      <p class="footer">Vorgangsnummer: in deinem Herzen. Bearbeitungszeit: nicht absehbar.</p>
+    </form>
+  </main>
+</body>
+</html>
